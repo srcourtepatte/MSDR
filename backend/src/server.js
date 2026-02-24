@@ -1,7 +1,6 @@
 const http = require('http');
 const express = require('express');
 const mongoose = require('mongoose');
-const bcrypt = require('bcrypt');
 const cheerio = require('cheerio');
 const cors = require('cors');
 const dotenv = require('dotenv');
@@ -14,20 +13,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const MONGODB_URI = "mongodb+srv://msdroot:Sunshine1@cluster0.goujp3v.mongodb.net/?appName=Cluster0";
-const PORT = process.env.PORT || 4000;
+const uri = process.env.VITE_MONGODB_URI;
 
 const server = http.createServer(app);
 
 const io = new Server(server, {
   cors: {
-    origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
+    origin: 'http://localhost:5173',
     methods: ['GET', 'POST'],
   },
 });
 
 mongoose
-  .connect(MONGODB_URI, {
+  .connect(uri, {
     serverSelectionTimeoutMS: 5000,
   })
   .then(() => {
